@@ -1,0 +1,51 @@
+{
+  "name": "File Checker Errors",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "52fc6897-bcb4-4f30-a8d8-7e70c191bcda",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "counselor@example.com",
+        "subject": "=File Checker failed",
+        "emailType": "text",
+        "message": "=Failed node: {{ $json.execution.lastNodeExecuted }} Error: {{ $json.execution.error.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "af10dfb2-3407-4f7b-9691-b0143d5d3fc0",
+      "name": "Send a message"
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
