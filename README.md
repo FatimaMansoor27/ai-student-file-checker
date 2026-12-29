@@ -39,4 +39,4 @@ n8n, Python, Google Gemini, Gmail, Google Sheets
 - The rule values are examples, not real visa requirements.
 - Name matching is strict: different spellings are flagged or sent for review.
 - It does not verify that a document is genuine and does not predict visa outcomes.
-- Do not use real student files on a free AI plan.
+
